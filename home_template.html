@@ -195,7 +195,7 @@ const app = $('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-const ESITO_PAROLE = {V:'vittoria vinta', N:'pareggio pareggiata', P:'sconfitta persa'};
+const ESITO_PAROLE = {V:'vittoria vittorie vinta vinte', N:'pareggio pareggi pareggiata', P:'sconfitta sconfitte persa perse'};
 const ESITO_NOME = {V:'Vittoria', N:'Pareggio', P:'Sconfitta'};
 const dataBreve = iso => { const [y,m,d] = iso.split('-'); return d + '/' + m + '/' + y; };
 const dataLunga = iso => { const [y,m,d] = iso.split('-'); return (+d) + ' ' + MESI[+m-1] + ' ' + y; };
