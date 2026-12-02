@@ -19,7 +19,7 @@ import subprocess
 import sys
 import unicodedata
 
-import pandas as pd # type: ignore
+import pandas as pd #type:ignore
 
 SITE = pathlib.Path("site")
 PRESENZE = pathlib.Path("presenze_stadio.csv")
@@ -158,15 +158,16 @@ def prepara_formazioni():
 
     # Righe da Wikipedia (senza id): le abbino a un giocatore ESPN della stessa squadra,
     # se il nome e' contenuto in uno di quelli ESPN ("Julio Cruz" ~ "Julio Ricardo Cruz")
+    # (senza distinguere Inter/avversari: un giocatore puo' aver cambiato squadra, es. Pandev Lazio -> Inter)
     token = {}
-    for (sq, aid), g in f[f["athlete_id"].notna()].groupby(["squadra", "athlete_id"]):
-        token[(sq, aid)] = [set(norm(n)) for n in g["giocatore"].unique()]
+    for aid, g in f[f["athlete_id"].notna()].groupby("athlete_id"):
+        token[aid] = [set(norm(n)) for n in g["giocatore"].unique()]
 
     def trova_id(nome, squadra):
         t = set(norm(nome))
         if not t:
             return None
-        cand = {aid for (sq, aid), liste in token.items() if sq == squadra and any(t <= x for x in liste)}
+        cand = {aid for aid, liste in token.items() if any(t <= x for x in liste)}
         return next(iter(cand)) if len(cand) == 1 else None
 
     chiavi = []
